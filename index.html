@@ -15,8 +15,8 @@
 "knowsAbout":["AI agents","Large language models","Computer Vision","Robotics","Deep Learning"],
 "sameAs":["https://scholar.google.com/citations?user=GMxT5i4AAAAJ","https://orcid.org/0000-0001-8925-790X","https://github.com/mhd-medfa","https://www.linkedin.com/in/mohamad-al-mdfaa/","https://openreview.net/profile?id=~Mohamad_Al_Mdfaa1"]}}
 </script>
-<link rel="stylesheet" href="journal.css?v=6">
-<script defer src="orbit.js?v=6"></script>
+<link rel="stylesheet" href="journal.css?v=7">
+<script defer src="orbit.js?v=7"></script>
 </head>
 <body>
 <main>
@@ -24,12 +24,12 @@
 <button id="palette" aria-label="Change accent color" title="Change accent color"><svg width="54" height="30" viewBox="0 0 54 30" aria-hidden="true"><path fill="currentColor" d="M0 29 14 1h8l-1 14L32 1h8L26 29h-8l6-12-10 12h-2l1-12-6 12zm31 0L45 1h8L39 29z"/></svg></button>
 <a href="#news">News</a><a href="#research">Research</a><a href="https://www.linkedin.com/in/mohamad-al-mdfaa/">LinkedIn ↗</a>
 </nav>
-<header>
-<div>
+<header class="hero">
+<div class="intro">
 <small>AI Lead at Tradinos</small>
 <h1>Mohamad<br> Al Mdfaa<span>.</span></h1>
 <div class="names"><bdi lang="ar" dir="rtl">محمد المدفع</bdi><i></i><bdi lang="ru">Мохамад Аль Мадфаа</bdi></div>
-<p>I build <button class="topic" id="agent" aria-haspopup="dialog">AI agents</button> with <button class="topic" id="attention" aria-haspopup="dialog">LLMs</button> and study how <button class="topic" id="robot" aria-haspopup="dialog">robots</button> remember what they see.</p>
+<p>I build <button class="topic" id="agent" aria-haspopup="dialog">AI agents</button> with <button class="topic" id="attention" aria-haspopup="dialog">LLMs</button>. My research asks how <button class="topic" id="robot" aria-haspopup="dialog">robots</button> can find a place you describe after seeing it on a video tour.</p>
 <p lang="ar" dir="rtl">أطوّر وكلاء ذكاء اصطناعي باستخدام النماذج اللغوية الكبيرة، وأبحث في كيفية تذكّر الروبوتات لما تراه.</p>
 <nav aria-label="Profiles">
 <a href="https://github.com/mhd-medfa">GitHub ↗</a>
@@ -37,20 +37,17 @@
 </nav>
 </div>
 <div class="visual">
-<svg viewBox="0 0 500 500" aria-hidden="true" fill="none" stroke="url(#silk)" stroke-width=".8">
-<defs><linearGradient id="silk">
-<stop stop-color="currentColor" stop-opacity="0"/>
-<stop offset=".18" stop-color="currentColor"/>
-<stop offset=".46" stop-color="#f8fbff"/>
-<stop offset=".82" stop-color="currentColor"/>
-<stop offset="1" stop-color="currentColor" stop-opacity="0"/>
-</linearGradient></defs>
-<g id="waves"></g>
+<div class="scene">
+<img src="observatory.webp" width="1408" height="704" fetchpriority="high" alt="">
+<svg viewBox="0 0 708 354" preserveAspectRatio="none" aria-hidden="true" fill="none">
+<path pathLength="1" d="M462 338C476 310 545 298 514 254S480 221 523 181" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
 </svg>
-<img src="portrait.webp" width="612" height="612" fetchpriority="high" alt="Mohamad Al Mdfaa">
+<button id="explorer" aria-label="Explore robot memory" aria-haspopup="dialog" title="Explore robot memory"></button>
+</div>
+<img class="portrait" src="portrait.webp" width="612" height="612" fetchpriority="high" alt="Mohamad Al Mdfaa">
 </div>
 </header>
-<h2 id="news">News <span lang="ar" dir="rtl">أخبار</span></h2>
+<h2 class="chapter" id="news"><img loading="lazy" src="skyline.webp" alt=""><bdi>News</bdi><span lang="ar" dir="rtl">أخبار</span></h2>
 <a class="lead" href="astana.html">
 <div class="photos">
 <img loading="lazy" src="astana.jpg" alt="Mohamad on the trip to Astana">
@@ -90,7 +87,7 @@
 <div><h3><a href="https://lnkd.in/p/e3v7fbES">Understanding Transformers with Prohelpify ↗</a></h3>
 <p lang="ar" dir="rtl">شرحت في هذه الندوة كيف تعمل المحوّلات، وتناولنا نماذج «لاما 4» من ميتا.</p></div>
 </article>
-<h2 id="research">Research <span lang="ar" dir="rtl">أبحاث</span></h2>
+<h2 class="chapter" id="research"><img loading="lazy" src="memory.webp" alt=""><bdi>Research</bdi><span lang="ar" dir="rtl">أبحاث</span></h2>
 <section aria-label="Research profiles and datasets">
 <nav>
 <a href="https://orcid.org/0000-0001-8925-790X">ORCID ↗</a>
@@ -104,6 +101,7 @@
 <a href="https://quranic-audio-dataset.github.io/">Quranic Audio Dataset</a>
 </nav>
 </section>
+<footer>Illustrations created with Gemini.</footer>
 </main>
 <dialog id="workflow" aria-labelledby="agent-title">
 <form method="dialog"><button aria-label="Close">×</button></form>

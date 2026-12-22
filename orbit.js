@@ -1,5 +1,5 @@
 const $ = id => document.getElementById(id);
-const portrait = document.querySelector('.visual');
+const scene = document.querySelector('.scene');
 const motion = matchMedia('(prefers-reduced-motion: no-preference)');
 
 function curve(group, d) {
@@ -8,29 +8,25 @@ function curve(group, d) {
   group.append(path);
   return path;
 }
-for (let n=0; n<48; n++) {
-  const t = n/47;
-  const path = curve($('waves'), `M0 ${210+160*t} C140 ${420-350*t} 286 ${-85+130*t} 500 ${165+205*t}`);
-  path.setAttribute('opacity', .16+.45*Math.sin(Math.PI*t));
-}
 
 $('palette').onclick = () => {
   const root = document.documentElement;
   root.dataset.tone = ((Number(root.dataset.tone) || 0) + 1) % 3;
 };
-portrait.onpointermove = event => {
+const hero = document.querySelector('.hero');
+hero.onpointermove = event => {
   if (!motion.matches || event.pointerType !== 'mouse') return;
-  const box = portrait.getBoundingClientRect();
-  portrait.style.setProperty('--x', `${18 * ((event.clientX - box.left) / box.width - .5)}px`);
-  portrait.style.setProperty('--y', `${18 * ((event.clientY - box.top) / box.height - .5)}px`);
+  const box = hero.getBoundingClientRect();
+  scene.style.setProperty('--x', `${12 * ((event.clientX - box.left) / box.width - .5)}px`);
+  scene.style.setProperty('--y', `${8 * ((event.clientY - box.top) / box.height - .5)}px`);
 };
-portrait.onpointerleave = () => {
-  portrait.style.removeProperty('--x');
-  portrait.style.removeProperty('--y');
+hero.onpointerleave = () => {
+  scene.style.removeProperty('--x');
+  scene.style.removeProperty('--y');
 };
 
 $('attention').onclick = () => $('model').showModal();
-$('robot').onclick = () => {
+$('explorer').onclick = $('robot').onclick = () => {
   $('mission').showModal();
   route();
 };
