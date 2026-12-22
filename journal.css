@@ -55,8 +55,14 @@ dialog form button{font-size:1.55rem}
 dialog button:hover{background:#ffffff12}
 dialog a{display:block;border-top:1px solid var(--line);padding-top:1rem;margin-top:1rem}
 dialog p,details{font-size:.9rem;margin:.9rem 0}
-#tokens,#destinations{display:flex;gap:4px;margin-bottom:1rem}
-#tokens button,#destinations button{padding:0;border:1px solid #414d66;flex:1;min-width:0;font-size:clamp(.65rem,3vw,.9rem)}
+#tokens,#destinations,#studies{display:flex;gap:4px;margin-bottom:1rem}
+#tokens button,#destinations button,#studies button{padding:0;border:1px solid #414d66;flex:1;min-width:0;font-size:clamp(.65rem,3vw,.9rem)}
+#studies button{padding:.35rem;font-size:.86rem}
+#clues,#takeaway{color:var(--fire);font-size:.88rem;line-height:1.55;margin:.6rem 0}
+#clues time{font:12px monospace;color:var(--muted);margin-right:.5rem}
+.memory{display:flex;align-items:center;gap:.45rem;margin-bottom:.6rem;cursor:pointer}
+#later{accent-color:var(--fire);width:18px;height:18px}
+#mission #map{max-width:min(212px,31dvh)}
 #arcs{width:100%;display:block;color:var(--fire)}
 #trace{list-style:none;padding:0;counter-reset:stage}
 #trace li{counter-increment:stage;display:grid;grid-template-columns:2rem 1fr;padding:.85rem 0;border-top:1px solid var(--line);font-size:.92rem;color:var(--muted)}

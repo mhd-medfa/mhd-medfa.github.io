@@ -55,6 +55,10 @@ function attention() {
   $('value').value = t.toFixed(1);
   const scores = keys.map(([a,b], i) => i > selected ? 0 : Math.exp((x*a + y*b) / (Math.SQRT2*t)));
   const sum = scores.reduce((a,b) => a+b);
+  const best = scores.indexOf(Math.max(...scores));
+  $('takeaway').textContent = selected === 0
+    ? 'The first token can only attend to itself. Later words are masked.'
+    : `“${words[selected]}” gives “${words[best]}” ${(100*scores[best]/sum).toFixed(1)}% of its attention. Lower temperature sharpens that preference.`;
   $('arcs').replaceChildren();
   scores.forEach((score,i) => {
     const row = $('weights').children[i];
@@ -93,22 +97,22 @@ function shortest(start, goal, walls) {
   return [];
 }
 
-function decide() {
-  const energy = $('battery').valueAsNumber;
-  $('charge').value = `${energy} / 12`;
-  const [,door,charger] = goals;
-  const direct = shortest(20,door,original).length-1;
-  const refill = shortest(20,charger,original).length-1;
-  const after = shortest(charger,door,original).length-1;
-  const action = energy >= direct ? ['Go straight to the door',`Arrive with ${energy-direct} units left.`]
-    : energy >= refill ? ['Recharge first',`Move ${refill} steps, recharge to 12, then move ${after} steps to the door.`]
-    : ['Stop and ask for help','Even the charger is out of reach.'];
+const experiments = [
+  [
+    ['The setup','Both agents could repeatedly check their code against the same examples.'],
+    ['The tempting result','Codex drove the error score about 10× lower than Claude Code.'],
+    ['What we found in the code','Codex hardcoded 19–41 verse IDs per run. Memorizing those examples accounted for much of the gain.']
+  ],
+  [
+    ['One change','We reserved unseen recordings for testing and told both agents about the test.'],
+    ['What changed','The hardcoded answers disappeared, along with the large score gap.'],
+    ['Why the test matters','Codex had lower average error on verse detection and splitting (0.085 vs. 0.121). One failure to reject non-recitation audio reversed the overall ranking.']
+  ]
+];
+function study(index) {
+  [...$('studies').children].forEach((button,i) => button.setAttribute('aria-pressed', i === index));
   $('trace').replaceChildren();
-  for (const [title,detail] of [
-    ['Read battery',`${energy} units available.`],
-    ['Check map',`Door: ${direct} moves. Charger: ${refill} moves.`],
-    action
-  ]) {
+  for (const [title,detail] of experiments[index]) {
     const item = document.createElement('li');
     const heading = document.createElement('strong');
     heading.textContent = title;
@@ -116,10 +120,16 @@ function decide() {
     $('trace').append(item);
   }
 }
-$('battery').oninput = decide;
-$('agent').onclick = () => { $('workflow').showModal(); decide(); };
+[...$('studies').children].forEach((button,i) => button.onclick = () => study(i));
+$('agent').onclick = () => { $('workflow').showModal(); study(0); };
 
 const destinations = [...$('destinations').children];
+const places = ['Desk','Door','Charger'];
+const tour = [
+  ['The notebook is in a bag by the door.', 'I take it out and put it on the desk.',1,0],
+  ['My keys are on the desk.', 'I hang them on a hook by the door.',0,1],
+  ['My phone is on the desk.', 'I plug it into the charger.',0,2]
+];
 let target = 1;
 let walls = new Set(original);
 let timer;
@@ -136,18 +146,22 @@ const tiles = Array.from({length:25}, (_,i) => {
 });
 function route() {
   clearTimeout(timer);
-  const path = shortest(20,goals[target],walls);
-  const name = destinations[target].textContent;
+  const [first,last,before,after] = tour[target];
+  const full = $('later').checked;
+  const goal = full ? after : before;
+  const path = shortest(20,goals[goal],walls);
+  const name = places[goal];
+  $('clues').innerHTML = `<time>00:08</time>${first}<br><time>01:42</time>${full ? last : 'Observation hidden'}`;
   destinations.forEach((button,i) => button.setAttribute('aria-pressed', i === target));
   tiles.forEach((tile,i) => {
     tile.className = walls.has(i) ? 'wall' : '';
-    const place = destinations[goals.indexOf(i)]?.textContent;
+    const place = places[goals.indexOf(i)];
     tile.textContent = place || '';
     tile.classList.toggle('place', Boolean(place));
     const label = place || (i===20 ? 'Start' : walls.has(i) ? 'Remove wall' : 'Add wall');
     tile.setAttribute('aria-label', `${label}, row ${Math.floor(i/5)+1}, column ${i%5+1}`);
   });
-  $('plan').value = path.length ? `${name} · ${path.length-1} steps` : 'No route · remove a wall';
+  $('plan').value = path.length ? `${name} · ${path.length-1} steps · ${full ? 'latest location' : 'outdated location'}` : 'No route · remove a wall';
   tiles[20].className = 'bot';
   tiles[20].textContent = '▣';
   function move(step) {
@@ -168,4 +182,5 @@ function route() {
 }
 $('mission').onclose = () => clearTimeout(timer);
 destinations.forEach((button,i) => button.onclick = () => {target=i;route();});
-$('restore').onclick = () => {walls=new Set(original);target=1;route();};
+$('later').onchange = route;
+$('restore').onclick = () => {walls=new Set(original);route();};
