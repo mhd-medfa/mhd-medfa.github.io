@@ -15,12 +15,13 @@
 "knowsAbout":["AI agents","Large language models","Computer Vision","Robotics","Deep Learning"],
 "sameAs":["https://scholar.google.com/citations?user=GMxT5i4AAAAJ","https://orcid.org/0000-0001-8925-790X","https://github.com/mhd-medfa","https://www.linkedin.com/in/mohamad-al-mdfaa/","https://openreview.net/profile?id=~Mohamad_Al_Mdfaa1"]}}
 </script>
-<link rel="stylesheet" href="journal.css?v=2">
+<link rel="stylesheet" href="journal.css?v=3">
+<script defer src="orbit.js"></script>
 </head>
 <body>
 <main>
 <nav class="bar" aria-label="Main">
-<a href="./" aria-label="Mohamad Al Mdfaa home"><svg width="54" height="30" viewBox="0 0 54 30" aria-hidden="true"><path fill="currentColor" d="M0 29 14 1h8l-1 14L32 1h8L26 29h-8l6-12-10 12h-2l1-12-6 12zm31 0L45 1h8L39 29z"/></svg></a>
+<button id="palette" aria-label="Change accent color" title="Change accent color"><svg width="54" height="30" viewBox="0 0 54 30" aria-hidden="true"><path fill="currentColor" d="M0 29 14 1h8l-1 14L32 1h8L26 29h-8l6-12-10 12h-2l1-12-6 12zm31 0L45 1h8L39 29z"/></svg></button>
 <a href="#news">News</a><a href="#research">Research</a><a href="https://www.linkedin.com/in/mohamad-al-mdfaa/">LinkedIn ↗</a>
 </nav>
 <header>
@@ -35,20 +36,21 @@
 <a href="https://scholar.google.com/citations?user=GMxT5i4AAAAJ">Google Scholar ↗</a>
 </nav>
 </div>
-<div class="visual">
+<button class="visual" aria-haspopup="dialog" aria-label="Play mini games">
 <svg viewBox="0 0 500 500" aria-hidden="true" fill="none" stroke="currentColor">
 <circle cx="250" cy="250" r="220" stroke-dasharray="1 6" stroke-width="5"/>
 <circle cx="250" cy="250" r="202"/>
 <g transform="rotate(-32 250 250)">
 <ellipse cx="250" cy="250" rx="277" ry="90"/>
 <ellipse cx="250" cy="250" rx="265" ry="118"/>
-<circle cx="5" cy="208" r="5" fill="#ff642e"/>
+<circle cx="5" cy="208" r="5" fill="var(--fire)"/>
 <circle cx="489" cy="301" r="4" fill="white"/>
 </g>
 <path d="M40 50h20m-10-10v20m390 355h20m-10-10v20M380 72h13l42-42h48"/>
 </svg>
 <img src="portrait.webp" width="612" height="612" fetchpriority="high" alt="Mohamad Al Mdfaa">
-</div>
+<span class="play">▶ Play</span>
+</button>
 </header>
 <h2 id="news">News <span lang="ar" dir="rtl">أخبار</span></h2>
 <a class="lead" href="astana.html">
@@ -105,5 +107,16 @@
 </nav>
 </section>
 </main>
+<dialog aria-labelledby="arcade">
+<form method="dialog"><button aria-label="Close games">×</button></form>
+<small id="arcade">Micro arcade</small>
+<div class="modes">
+<button id="pulse">Pulse chase</button>
+<button id="sync">Sync nine</button>
+</div>
+<p id="hint"></p>
+<div id="board" role="group" aria-describedby="hint" aria-label="Game board"></div>
+<div class="score"><output aria-live="polite"></output><button id="reset">Restart</button></div>
+</dialog>
 </body>
 </html>
