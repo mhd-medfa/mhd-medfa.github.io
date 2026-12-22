@@ -15,8 +15,8 @@
 "knowsAbout":["AI agents","Large language models","Computer Vision","Robotics","Deep Learning"],
 "sameAs":["https://scholar.google.com/citations?user=GMxT5i4AAAAJ","https://orcid.org/0000-0001-8925-790X","https://github.com/mhd-medfa","https://www.linkedin.com/in/mohamad-al-mdfaa/","https://openreview.net/profile?id=~Mohamad_Al_Mdfaa1"]}}
 </script>
-<link rel="stylesheet" href="journal.css?v=4">
-<script defer src="orbit.js?v=4"></script>
+<link rel="stylesheet" href="journal.css?v=5">
+<script defer src="orbit.js?v=5"></script>
 </head>
 <body>
 <main>
@@ -29,7 +29,7 @@
 <small>AI Lead at Tradinos</small>
 <h1>Mohamad<br> Al Mdfaa<span>.</span></h1>
 <div class="names"><bdi lang="ar" dir="rtl">محمد المدفع</bdi><i></i><bdi lang="ru">Мохамад Аль Мадфаа</bdi></div>
-<p>I build <a class="topic" href="astana.html">AI agents</a> with <button class="topic" id="attention" aria-haspopup="dialog">LLMs</button> and study how <button class="topic" id="robot" aria-haspopup="dialog">robots</button> remember what they see.</p>
+<p>I build <button class="topic" id="agent" aria-haspopup="dialog">AI agents</button> with <button class="topic" id="attention" aria-haspopup="dialog">LLMs</button> and study how <button class="topic" id="robot" aria-haspopup="dialog">robots</button> remember what they see.</p>
 <p lang="ar" dir="rtl">أطوّر وكلاء ذكاء اصطناعي باستخدام النماذج اللغوية الكبيرة، وأبحث في كيفية تذكّر الروبوتات لما تراه.</p>
 <nav aria-label="Profiles">
 <a href="https://github.com/mhd-medfa">GitHub ↗</a>
@@ -37,16 +37,15 @@
 </nav>
 </div>
 <div class="visual">
-<svg viewBox="0 0 500 500" aria-hidden="true" fill="none" stroke="currentColor">
-<circle cx="250" cy="250" r="220" stroke-dasharray="1 6" stroke-width="5"/>
-<circle cx="250" cy="250" r="202"/>
-<g transform="rotate(-32 250 250)">
-<ellipse cx="250" cy="250" rx="277" ry="90"/>
-<ellipse cx="250" cy="250" rx="265" ry="118"/>
-<circle cx="5" cy="208" r="5" fill="var(--fire)"/>
-<circle cx="489" cy="301" r="4" fill="white"/>
-</g>
-<path d="M40 50h20m-10-10v20m390 355h20m-10-10v20M380 72h13l42-42h48"/>
+<svg viewBox="0 0 500 500" aria-hidden="true" fill="none" stroke="url(#silk)" stroke-width=".8">
+<defs><linearGradient id="silk">
+<stop stop-color="currentColor" stop-opacity="0"/>
+<stop offset=".18" stop-color="currentColor"/>
+<stop offset=".46" stop-color="#f8fbff"/>
+<stop offset=".82" stop-color="currentColor"/>
+<stop offset="1" stop-color="currentColor" stop-opacity="0"/>
+</linearGradient></defs>
+<g id="waves"></g>
 </svg>
 <img src="portrait.webp" width="612" height="612" fetchpriority="high" alt="Mohamad Al Mdfaa">
 </div>
@@ -106,11 +105,22 @@
 </nav>
 </section>
 </main>
+<dialog id="workflow" aria-labelledby="agent-title">
+<form method="dialog"><button aria-label="Close">×</button></form>
+<small>AI agents</small>
+<h3 id="agent-title">One goal, three plans</h3>
+<p>“Meet me at the door.” Change the robot’s battery and watch a simple rule-based agent decide what to do. Each move costs one unit.</p>
+<label for="battery">Battery <output id="charge" for="battery"></output></label>
+<input type="range" id="battery" min="1" max="12" value="6">
+<ol id="trace" aria-live="polite"></ol>
+<a href="astana.html">What my team learned from coding agents ↗</a>
+</dialog>
 <dialog id="model" aria-labelledby="attention-title">
 <form method="dialog"><button aria-label="Close">×</button></form>
 <small>Large language models</small>
 <h3 id="attention-title">Inside a transformer</h3>
-<p>Which word does “its” refer to? Pick a word to explore one attention head. The bars show how it weighs the words it can see.</p>
+<p>Pick a word, then adjust the temperature. Thicker lines show stronger attention in this example.</p>
+<svg id="arcs" viewBox="0 0 400 74" aria-hidden="true" fill="none" stroke="currentColor"></svg>
 <div id="tokens" role="group" aria-label="Select query token"></div>
 <div id="weights" aria-live="polite"></div>
 <label for="temp">Temperature <output id="value" for="temp">1.0</output></label>
@@ -124,12 +134,13 @@
 <form method="dialog"><button aria-label="Close">×</button></form>
 <small>Robot navigation</small>
 <h3 id="route-title">From words to waypoints</h3>
-<p>My research asks how a robot can find a place you describe after seeing it on video. Here’s a simplified map where it already remembers three places.</p>
+<p>Choose a place the robot remembers. Tap a square to add or remove a wall and watch it find a new shortest path.</p>
 <div id="destinations" role="group" aria-label="Choose a destination">
 <button>Desk</button><button>Door</button><button>Charger</button>
 </div>
-<div id="map" role="img"></div>
+<div id="map" role="group" aria-label="Editable map"></div>
 <output id="plan" aria-live="polite"></output>
+<button id="restore">Reset map</button>
 <a href="https://www.youtube.com/shorts/ghlz7kk9PU0">See my VL-KnG research at AI Journey ↗</a>
 </dialog>
 </body>
