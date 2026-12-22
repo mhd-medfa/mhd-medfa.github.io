@@ -15,8 +15,8 @@
 "knowsAbout":["AI agents","Large language models","Computer Vision","Robotics","Deep Learning"],
 "sameAs":["https://scholar.google.com/citations?user=GMxT5i4AAAAJ","https://orcid.org/0000-0001-8925-790X","https://github.com/mhd-medfa","https://www.linkedin.com/in/mohamad-al-mdfaa/","https://openreview.net/profile?id=~Mohamad_Al_Mdfaa1"]}}
 </script>
-<link rel="stylesheet" href="journal.css?v=3">
-<script defer src="orbit.js"></script>
+<link rel="stylesheet" href="journal.css?v=4">
+<script defer src="orbit.js?v=4"></script>
 </head>
 <body>
 <main>
@@ -29,14 +29,14 @@
 <small>AI Lead at Tradinos</small>
 <h1>Mohamad<br> Al Mdfaa<span>.</span></h1>
 <div class="names"><bdi lang="ar" dir="rtl">محمد المدفع</bdi><i></i><bdi lang="ru">Мохамад Аль Мадфаа</bdi></div>
-<p>I build <strong>AI agents</strong> with <strong>LLMs</strong> and study how robots remember what they see.</p>
+<p>I build <a class="topic" href="astana.html">AI agents</a> with <button class="topic" id="attention" aria-haspopup="dialog">LLMs</button> and study how <button class="topic" id="robot" aria-haspopup="dialog">robots</button> remember what they see.</p>
 <p lang="ar" dir="rtl">أطوّر وكلاء ذكاء اصطناعي باستخدام النماذج اللغوية الكبيرة، وأبحث في كيفية تذكّر الروبوتات لما تراه.</p>
 <nav aria-label="Profiles">
 <a href="https://github.com/mhd-medfa">GitHub ↗</a>
 <a href="https://scholar.google.com/citations?user=GMxT5i4AAAAJ">Google Scholar ↗</a>
 </nav>
 </div>
-<button class="visual" aria-haspopup="dialog" aria-label="Play mini games">
+<div class="visual">
 <svg viewBox="0 0 500 500" aria-hidden="true" fill="none" stroke="currentColor">
 <circle cx="250" cy="250" r="220" stroke-dasharray="1 6" stroke-width="5"/>
 <circle cx="250" cy="250" r="202"/>
@@ -49,8 +49,7 @@
 <path d="M40 50h20m-10-10v20m390 355h20m-10-10v20M380 72h13l42-42h48"/>
 </svg>
 <img src="portrait.webp" width="612" height="612" fetchpriority="high" alt="Mohamad Al Mdfaa">
-<span class="play">▶ Play</span>
-</button>
+</div>
 </header>
 <h2 id="news">News <span lang="ar" dir="rtl">أخبار</span></h2>
 <a class="lead" href="astana.html">
@@ -107,16 +106,31 @@
 </nav>
 </section>
 </main>
-<dialog aria-labelledby="arcade">
-<form method="dialog"><button aria-label="Close games">×</button></form>
-<small id="arcade">Micro arcade</small>
-<div class="modes">
-<button id="pulse">Pulse chase</button>
-<button id="sync">Sync nine</button>
+<dialog id="model" aria-labelledby="attention-title">
+<form method="dialog"><button aria-label="Close">×</button></form>
+<small>Large language models</small>
+<h3 id="attention-title">Inside a transformer</h3>
+<p>Which word does “its” refer to? Pick a word to explore one attention head. The bars show how it weighs the words it can see.</p>
+<div id="tokens" role="group" aria-label="Select query token"></div>
+<div id="weights" aria-live="polite"></div>
+<label for="temp">Temperature <output id="value" for="temp">1.0</output></label>
+<input type="range" id="temp" min="0.2" max="2" step="0.1" value="1">
+<details><summary>How it works · illustrative vectors</summary>
+<p>One causal attention head with hand-picked 2D query and key vectors. Each word is one token here. Future tokens are masked. Lower temperature concentrates attention on the highest scores.</p>
+<code>softmax(QKᵀ / (√2 × temperature))</code></details>
+<a href="https://lnkd.in/p/e3v7fbES">My Transformers webinar with Prohelpify ↗</a>
+</dialog>
+<dialog id="mission" aria-labelledby="route-title">
+<form method="dialog"><button aria-label="Close">×</button></form>
+<small>Robot navigation</small>
+<h3 id="route-title">From words to waypoints</h3>
+<p>My research asks how a robot can find a place you describe after seeing it on video. Here’s a simplified map where it already remembers three places.</p>
+<div id="destinations" role="group" aria-label="Choose a destination">
+<button>Desk</button><button>Door</button><button>Charger</button>
 </div>
-<p id="hint"></p>
-<div id="board" role="group" aria-describedby="hint" aria-label="Game board"></div>
-<div class="score"><output aria-live="polite"></output><button id="reset">Restart</button></div>
+<div id="map" role="img"></div>
+<output id="plan" aria-live="polite"></output>
+<a href="https://www.youtube.com/shorts/ghlz7kk9PU0">See my VL-KnG research at AI Journey ↗</a>
 </dialog>
 </body>
 </html>

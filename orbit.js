@@ -1,26 +1,11 @@
+const $ = id => document.getElementById(id);
 const portrait = document.querySelector('.visual');
-const arcade = document.querySelector('dialog');
-const board = document.querySelector('#board');
-const score = document.querySelector('output');
-const reset = document.querySelector('#reset');
-const pulse = document.querySelector('#pulse');
-const sync = document.querySelector('#sync');
-const hint = document.querySelector('#hint');
 const motion = matchMedia('(prefers-reduced-motion: no-preference)');
 
-document.addEventListener('click', event => {
-  if (!motion.matches || !event.detail || event.target.closest('a,dialog')) return;
-  const ring = document.createElement('div');
-  ring.style.cssText = `position:fixed;pointer-events:none;left:${event.clientX - 10}px;top:${event.clientY - 10}px;width:20px;height:20px;border-radius:50%;border:1px solid var(--fire)`;
-  document.body.append(ring);
-  ring.animate([{transform:'scale(.3)'}, {transform:'scale(4)', opacity:0}], 480).onfinish = () => ring.remove();
-});
-
-document.querySelector('#palette').onclick = () => {
+$('palette').onclick = () => {
   const root = document.documentElement;
   root.dataset.tone = ((Number(root.dataset.tone) || 0) + 1) % 3;
 };
-
 portrait.onpointermove = event => {
   if (!motion.matches || event.pointerType !== 'mouse') return;
   const box = portrait.getBoundingClientRect();
@@ -32,79 +17,65 @@ portrait.onpointerleave = () => {
   portrait.style.removeProperty('--y');
 };
 
-const cells = Array.from({length: 9}, (_, i) => {
-  const cell = document.createElement('button');
-  cell.onclick = () => play(i);
-  board.append(cell);
-  return cell;
+$('attention').onclick = () => $('model').showModal();
+$('robot').onclick = () => $('mission').showModal();
+
+// Toy vectors for a single causal attention head.
+const words = ['A','robot','finds','its','charger'];
+const keys = [[0,0],[2,0],[0,2],[1,1],[0.2,0.5]];
+const queries = [[0,0],[-1,0],[1,0],[2,0],[0.7,1.3]];
+let selected = 3;
+words.forEach((word, i) => {
+  const token = document.createElement('button');
+  token.textContent = word;
+  token.onclick = () => { selected = i; attention(); };
+  $('tokens').append(token);
+  const row = document.createElement('div');
+  row.innerHTML = `${word}<i></i><span></span>`;
+  $('weights').append(row);
 });
-let mode, moves, started, misses, done;
-
-function light(i, on) {
-  cells[i].classList.toggle('lit', on);
-  cells[i].setAttribute('aria-label', `Node ${i + 1}, ${on ? 'on' : 'off'}`);
-}
-
-function flip(i) {
-  cells.forEach((cell, j) => {
-    const distance = Math.abs(i % 3 - j % 3) + Math.abs(Math.floor(i / 3) - Math.floor(j / 3));
-    if (distance <= 1) light(j, !cell.classList.contains('lit'));
+function attention() {
+  const [x,y] = queries[selected];
+  const t = $('temp').valueAsNumber;
+  $('value').value = t.toFixed(1);
+  const scores = keys.map(([a,b], i) => i > selected ? 0 : Math.exp((x*a + y*b) / (Math.SQRT2*t)));
+  const sum = scores.reduce((a,b) => a+b);
+  scores.forEach((score,i) => {
+    const row = $('weights').children[i];
+    const weight = (100*score/sum).toFixed(1) + '%';
+    $('tokens').children[i].setAttribute('aria-pressed', i === selected);
+    row.style.setProperty('--weight', weight);
+    row.lastChild.textContent = i > selected ? 'masked' : weight;
   });
 }
+$('temp').oninput = attention;
+attention();
 
-function start(game) {
-  mode = game;
-  done = false;
-  moves = misses = 0;
-  reset.textContent = 'Restart';
-  pulse.setAttribute('aria-pressed', mode === pulse);
-  sync.setAttribute('aria-pressed', mode === sync);
-  cells.forEach((_, i) => light(i, mode === sync));
-  if (mode === sync) {
-    hint.textContent = 'Light all nine. Each tap flips a node and its neighbors above, below, left and right.';
-    // Three reversible moves from the solution guarantee a solvable board.
-    const pool = cells.map((_, i) => i);
-    for (let n = 0; n < 3; n++) flip(pool.splice(Math.floor(Math.random() * pool.length), 1)[0]);
-    score.textContent = '0 moves';
-  } else {
-    hint.textContent = 'Tap 7 glowing nodes. The first hit starts the clock. Each miss adds 1 second.';
-    light(4, true);
-    score.textContent = '0 / 7';
-  }
-}
-
-function play(i) {
-  if (done) return;
-  if (mode === sync) {
-    flip(i);
-    moves++;
-    done = cells.every(cell => cell.classList.contains('lit'));
-    score.textContent = `${done ? 'Solved · ' : ''}${moves} ${moves === 1 ? 'move' : 'moves'}`;
-  } else {
-    if (cells[i].classList.contains('lit')) {
-      if (!moves) started = performance.now();
-      moves++;
-      done = moves === 7;
-      light(i, false);
-      if (!done) light((i + 1 + Math.floor(Math.random() * 8)) % 9, true);
-    } else {
-      misses++;
+const walls = [1,6,8,11,13,16,19,23];
+const routes = [
+  [20,15,10,5,0],
+  [20,21,22,17,12,7,2,3,4],
+  [20,21,22,17,18]
+];
+function route(index) {
+  const path = routes[index];
+  const name = $('destinations').children[index].textContent;
+  [...$('destinations').children].forEach((button,i) => button.setAttribute('aria-pressed', i === index));
+  const label = `${name} · ${path.length-1} steps`;
+  $('plan').value = label;
+  $('map').setAttribute('aria-label', `Route from the lower left to ${label}`);
+  $('map').replaceChildren();
+  for (let i=0; i<25; i++) {
+    const tile = document.createElement('span');
+    const step = path.indexOf(i);
+    if (walls.includes(i)) tile.className = 'wall';
+    if (step >= 0) {
+      tile.className = step === 0 ? 'bot' : 'trail';
+      tile.style.setProperty('--delay', `${step*85}ms`);
+      tile.textContent = step === 0 ? '▣' : step === path.length-1 ? '◎' : '·';
     }
-    score.textContent = done
-      ? `7 / 7 · ${((performance.now() - started) / 1000 + misses).toFixed(2)}s`
-      : `${moves} / 7 · +${misses}s`;
-  }
-  if (done) {
-    reset.textContent = 'Play again';
-    reset.focus({preventScroll: true});
-    if (motion.matches) board.animate([{filter:'brightness(1.7)'},{filter:'none'}], 420);
+    $('map').append(tile);
   }
 }
-
-portrait.onclick = () => {
-  start(pulse);
-  arcade.showModal();
-};
-pulse.onclick = () => start(pulse);
-sync.onclick = () => start(sync);
-reset.onclick = () => start(mode);
+[...$('destinations').children].forEach((button,i) => button.onclick = () => route(i));
+route(1);
