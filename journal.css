@@ -29,6 +29,7 @@ button{background:none;border:0;padding:0;color:inherit;font:inherit;cursor:poin
 .hero,.chapter{position:relative;isolation:isolate;width:min(100vw,1680px);left:50%;transform:translateX(-50%);overflow:clip}
 .hero{margin-top:-80px;min-height:min(51vw,820px);display:flex;align-items:center;padding:118px clamp(5%,50vw - 570px,270px) 55px}
 body{overflow-x:clip}
+@supports(animation-timeline:view()){.chapter bdi{opacity:1}}
 .intro{width:min(36vw,455px);z-index:1}
 footer{margin-top:3rem;color:var(--muted);font-size:.77rem}
 .chapter{height:clamp(210px,25vw,420px);justify-content:center;flex-direction:column;gap:0;letter-spacing:-.07em;font-size:clamp(3.6rem,9vw,9rem);text-shadow:0 3px 30px #030816}
