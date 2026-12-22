@@ -1,0 +1,49 @@
+*{box-sizing:border-box}
+body{margin:0;color:#151c32;background:#fff;font:17px/1.55 system-ui,sans-serif}
+main{width:min(1040px,90%);margin:clamp(2rem,6vw,5rem) auto}
+header,.row,.lead,.grid,.photos{display:grid;align-items:center;gap:2.4rem}
+header{grid-template-columns:180px 1fr}
+img{display:block;width:100%;height:auto;border-radius:14px}
+header img{border-radius:50%}
+h1,h2,h3,p{margin:0}
+h1,h2,h3{letter-spacing:-.045em;line-height:1.13;text-wrap:balance}
+h1{font-size:clamp(2rem,5vw,3.8rem)}
+strong,span{color:#254dcc;font-size:1.45rem;letter-spacing:normal}
+p{color:#46516a;margin-top:.55rem}
+[lang=ar]{width:fit-content;line-height:1.65}
+nav{display:flex;flex-wrap:wrap;gap:.45rem 1.15rem;margin-top:1rem}
+a,b{color:#2048c5;text-decoration:none;font-weight:650;font-size:.94rem}
+a:hover,a:focus-visible,summary:hover{text-decoration:underline;text-underline-offset:4px}
+h2{display:flex;align-items:center;gap:1rem;font-size:2rem;margin:3rem 0 1.2rem}
+h2:after{content:"";height:1px;flex:1;background:#dce1ed}
+.lead{background:#eef3ff;border-radius:20px;grid-template-columns:1fr 1fr;padding:1rem;color:inherit;font-weight:400;font-size:1rem}
+.lead:hover,.lead:focus-visible{text-decoration:none;background:#e4ecff}
+.photos{grid-template-columns:1.6fr 1fr;gap:6px}
+.photos img{height:100%;object-fit:cover;min-height:0;border-radius:7px}
+.photos img:first-child{grid-row:span 2;object-position:25% center}
+.story{padding:1rem 1.4rem 1rem 0}
+.story h3{font-size:clamp(1.7rem,3vw,2.4rem)}
+b{display:block;margin-top:1rem}
+small{display:block;color:#47587c;font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;font-weight:650;margin-bottom:.6rem}
+.grid{grid-template-columns:1fr 1fr;align-items:start;margin:2.25rem 0}
+.grid img{aspect-ratio:16/9;object-fit:cover;margin-bottom:1.25rem}
+.poster{object-position:center 36%}
+.cover{object-position:center}
+h3{font-size:1.5rem}
+.row,details{border-top:1px solid #dce1ed;padding:1.6rem 0}
+.row{grid-template-columns:22% 1fr;align-items:start}
+.row h3 a{font-size:1.25rem;letter-spacing:-.02em}
+summary{cursor:pointer;font-weight:650}
+.post{max-width:740px;font-size:1.15rem}
+.post small{margin-top:3rem}
+.post p,.post .photos{margin:1.5rem 0}
+.post p a{font-size:inherit;text-decoration:underline}
+.post h2{margin-top:2rem;font-size:1.45rem}
+@media(max-width:750px){
+header,.lead,.grid,.row{grid-template-columns:1fr;gap:1rem}
+header img{width:110px}
+.story{padding:.35rem}
+.grid{gap:2.3rem}
+.row{gap:0}
+nav{font-size:.9rem}
+}
