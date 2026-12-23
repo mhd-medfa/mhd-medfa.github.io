@@ -16,12 +16,12 @@
 "sameAs":["https://scholar.google.com/citations?user=GMxT5i4AAAAJ","https://orcid.org/0000-0001-8925-790X","https://github.com/mhd-medfa","https://www.linkedin.com/in/mohamad-al-mdfaa/","https://openreview.net/profile?id=~Mohamad_Al_Mdfaa1"]}}
 </script>
 <link rel="icon" href="favicon.ico?v=ma" sizes="16x16 32x32 48x48 64x64">
-<link rel="stylesheet" href="journal.css?v=9">
+<link rel="stylesheet" href="journal.css?v=10">
 </head>
 <body id="top">
 <nav class="bar" aria-label="Main">
 <a href="#top" aria-label="Mohamad Al Mdfaa"><svg width="48" height="28" viewBox="0 0 54 30" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M0 29V1H6L13 14 20 1H26V29H20V12L13 24 6 12V29ZM28 29 38 1H44L54 29H47L45 23H37L35 29ZM38 18H44L41 8Z"/></svg></a>
-<a href="#research">Research</a><a href="#work">Work</a><a href="#news">News</a><a href="https://www.linkedin.com/in/mohamad-al-mdfaa/">LinkedIn ↗</a>
+<a href="#research">Research</a><a href="#datasets">Datasets</a><a href="#work">Work</a><a href="#news">News</a><a href="https://www.linkedin.com/in/mohamad-al-mdfaa/">LinkedIn ↗</a>
 </nav>
 <main>
 <header class="scene hero">
@@ -50,22 +50,18 @@
 </article>
 <div class="paper compact">
 <div class="pair results">
-<article><small>VL-MemKnG · Video memory</small>
-<h3>58% → 67%</h3>
-<p>We improved top‑1 evidence retrieval on WalkieKnowledgeT+ by combining scene graphs with video context.</p>
-<a href="https://arxiv.org/abs/2606.17183">Read the paper ↗</a></article>
-<article><small>EgoWalk · Open dataset</small>
-<h3>50 hours of walks</h3>
-<p>I co-created EgoWalk and built the pipeline that automatically describes navigation footage.</p>
-<a href="https://sites.google.com/view/egowalk">Explore EgoWalk ↗</a></article>
+<div><small>VL-MemKnG · Video memory</small>
+<h3>58% → 67%</h3></div>
+<div><p>We improved top‑1 evidence retrieval on <a href="#walkie-t">WalkieKnowledgeT+</a> by combining scene graphs with video context.</p>
+<a href="https://arxiv.org/abs/2606.17183">Read the paper ↗</a></div>
 </div></div>
 <article class="scene project">
 <picture><source media="(max-width:700px)" srcset="art/recitation-1120.webp">
 <img class="painting" loading="lazy" src="art/recitation-1960.webp" srcset="art/recitation-3920.webp 2x" alt="A studio microphone and a waveform with a pause"></picture>
 <div><small>Speech research · <bdi lang="ar">تلاوة القرآن</bdi></small>
 <h2>Listening to recitation</h2>
-<p>We collected nearly 7,000 Quran recitations from 1,287 participants.</p>
-<nav><a href="https://quranic-audio-dataset.github.io/">Audio dataset ↗</a><a href="https://arxiv.org/abs/2405.02675">Paper ↗</a></nav></div>
+<p>A reader pauses for breath and repeats a phrase. Can a model tell that apart from a mistake?</p>
+<nav><a href="#quranic-audio">Quranic Audio Dataset ↓</a><a href="https://arxiv.org/abs/2609.12085">Recitation study ↗</a></nav></div>
 </article>
 <div class="paper compact">
 <div class="pair">
@@ -80,12 +76,45 @@
 <p>We built a benchmark that distinguishes recitation errors from repetitions and self-corrections.</p>
 <a href="https://arxiv.org/abs/2609.12085">Read the study ↗</a></article>
 </div>
-<nav class="sources" aria-label="Research profiles and datasets">
+<nav class="sources" aria-label="Research profiles and projects">
 <a href="https://orcid.org/0000-0001-8925-790X">ORCID ↗</a>
 <a href="https://openreview.net/profile?id=~Mohamad_Al_Mdfaa1">OpenReview ↗</a>
 <a href="https://github.com/mhd-medfa/Crowd-Copter">Crowd-Copter ↗</a>
 <a href="https://doi.org/10.3390/rs14225756">3D-SiamMask ↗</a>
 </nav></div></section>
+
+<section id="datasets" aria-labelledby="resources-title">
+<h2 id="resources-title">Datasets <em>&amp;</em> Benchmarks</h2>
+<div class="pair">
+<article>
+<img loading="lazy" src="art/egowalk.webp?v=2" width="1200" height="675" alt="Mohamad wearing the chest-mounted EgoWalk camera on a wooded trail">
+<small>Dataset · Robot navigation</small>
+<h3>EgoWalk</h3>
+<p>I co-created this collection of 50 hours of first-person walks and built its automatic captioning pipeline.</p>
+<nav><a href="https://sites.google.com/view/egowalk">Explore dataset ↗</a><a href="https://arxiv.org/abs/2505.21282">Paper ↗</a></nav>
+</article>
+<article id="quranic-audio">
+<img loading="lazy" src="art/audio.webp" width="1200" height="675" alt="">
+<small>Dataset · Speech</small>
+<h3>Quranic Audio Dataset</h3>
+<p>We collected nearly 7,000 recitations from 1,287 participants across more than 11 countries.</p>
+<nav><a href="https://quranic-audio-dataset.github.io/">Explore dataset ↗</a><a href="https://arxiv.org/abs/2405.02675">Paper ↗</a></nav>
+</article>
+<article>
+<img loading="lazy" src="art/walkie.webp" width="1200" height="675" alt="">
+<small>Benchmark · Spatial reasoning</small>
+<h3>WalkieKnowledge</h3>
+<p>193 questions across eight walks test how well a model locates objects and understands their surroundings.</p>
+<a href="https://arxiv.org/html/2510.01483#S7.SS1">Explore benchmark ↗</a>
+</article>
+<article id="walkie-t">
+<img loading="lazy" src="art/walkie-t.webp" width="1200" height="675" alt="">
+<small>Benchmark · Temporal reasoning</small>
+<h3>WalkieKnowledgeT+</h3>
+<p>262 questions extend the test to events in sequence and clues scattered across a walk.</p>
+<a href="https://arxiv.org/html/2606.17183#S4">Explore benchmark ↗</a>
+</article>
+</div></section>
 
 <section id="work" class="paper compact">
 <h2>Applied <em>AI</em></h2>
