@@ -72,8 +72,8 @@ use[href="#sheet"]{fill:#fff9eede}
 .sources,.row{border-top:1px solid #14264240;padding-top:2rem}
 #work,#news{border-top:1px solid #14264240}
 .print{position:relative;margin:0 0 3rem}
-.print img:first-child{aspect-ratio:2;object-fit:cover}
-.print img+img{position:absolute;width:43%;max-width:285px;bottom:-1rem;left:5%;border:5px solid white;box-shadow:0 5px 15px #271b123b;transform:rotate(-5deg)}
+.print picture img{aspect-ratio:2;object-fit:cover}
+.print>img{position:absolute;width:43%;max-width:285px;bottom:-1rem;left:5%;border:5px solid white;box-shadow:0 5px 15px #271b123b;transform:rotate(-5deg)}
 .row{grid-template-columns:22% 1fr;gap:2rem;margin-top:2rem}
 .row h3,.row h3 a{font:normal clamp(1.6rem,2.4vw,2.25rem)/1.16 Georgia,serif;letter-spacing:-.035em;text-decoration:none}
 .row h3 a:hover{text-decoration:underline}
@@ -130,8 +130,8 @@ footer a[href^="mailto:"]{text-transform:none;letter-spacing:normal}
  .bar a{font-size:3.25vw}
 }
 @media(prefers-reduced-motion:no-preference){
- .print img+img{transition:transform .45s}
- .print:hover img+img{transform:rotate(0) translateY(-10px)}
+ .print>img{transition:transform .45s}
+ .print:hover>img{transform:rotate(0) translateY(-10px)}
  @supports(animation-timeline:view()){
   .scene,.pair article{view-timeline:--page}
   footer{view-timeline:--flight}

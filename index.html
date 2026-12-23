@@ -15,8 +15,8 @@
 "knowsAbout":["AI agents","Large language models","Computer Vision","Robotics","Deep Learning"],
 "sameAs":["https://scholar.google.com/citations?user=GMxT5i4AAAAJ","https://orcid.org/0000-0001-8925-790X","https://github.com/mhd-medfa","https://www.linkedin.com/in/mohamad-al-mdfaa/","https://openreview.net/profile?id=~Mohamad_Al_Mdfaa1"]}}
 </script>
-<link rel="icon" href="favicon.ico?v=ma" sizes="16x16 32x32 48x48 64x64">
-<link rel="stylesheet" href="journal.css?v=10">
+<link rel="icon" href="favicon.ico?v=2" sizes="16x16 32x32 48x48 64x64">
+<link rel="stylesheet" href="journal.css?v=11">
 </head>
 <body id="top">
 <nav class="bar" aria-label="Main">
@@ -25,9 +25,15 @@
 </nav>
 <main>
 <header class="scene hero">
-<picture><source media="(max-width:700px)" srcset="art/vision-lab-1120.webp">
+<picture>
+<source type="image/avif" media="(max-width:700px)" srcset="art/vision-lab-800.avif 800w, art/vision-lab-1120.avif 1120w" sizes="100vw">
+<source type="image/avif" srcset="art/vision-lab-1960.avif, art/vision-lab-3920.avif 2x">
+<source media="(max-width:700px)" srcset="art/vision-lab-1120.webp">
 <img class="painting" src="art/vision-lab-1960.webp" srcset="art/vision-lab-3920.webp 2x" fetchpriority="high" alt="Illustration of a robot arm estimating an object's position and orientation"></picture>
+<picture>
+<source type="image/avif" srcset="art/portrait-544.avif 544w, art/portrait-1000.avif 1000w" sizes="(max-width:700px) 56vw, (max-width:1050px) 38vw, min(35vw,525px)">
 <img class="portrait" src="portrait.webp?v=2" width="1000" height="1000" fetchpriority="high" alt="Mohamad Al Mdfaa">
+</picture>
 <div>
 <small>AI Lead at Tradinos · Skoltech researcher</small>
 <h1>Mohamad<br> Al Mdfaa<span>.</span></h1>
@@ -41,8 +47,11 @@
 
 <section id="research" aria-label="Research">
 <article class="scene project memory">
-<picture><source media="(max-width:700px)" srcset="art/robotics-1120.webp">
-<img class="painting" loading="lazy" src="art/robotics-1960.webp" srcset="art/robotics-3920.webp 2x" alt="A wheeled research robot mapping a doorway and chair"></picture>
+<picture>
+<source type="image/avif" media="(max-width:700px)" srcset="art/robotics-800.avif 800w, art/robotics-1120.avif 1120w" sizes="100vw">
+<source type="image/avif" srcset="art/robotics-1960.avif, art/robotics-3920.avif 2x">
+<source media="(max-width:700px)" srcset="art/robotics-1120.webp">
+<img class="painting" loading="lazy" fetchpriority="low" src="art/robotics-1960.webp" srcset="art/robotics-3920.webp 2x" alt="A wheeled research robot mapping a doorway and chair"></picture>
 <div><small>Skoltech · Mobile Robotics Lab</small>
 <h2>Robot memory</h2>
 <p>I designed VL-KnG’s memory graph so a robot can recall what it saw, where and when, without replaying the video.</p>
@@ -56,8 +65,11 @@
 <a href="https://arxiv.org/abs/2606.17183">Read the paper ↗</a></div>
 </div></div>
 <article class="scene project">
-<picture><source media="(max-width:700px)" srcset="art/recitation-1120.webp">
-<img class="painting" loading="lazy" src="art/recitation-1960.webp" srcset="art/recitation-3920.webp 2x" alt="A studio microphone and a waveform with a pause"></picture>
+<picture>
+<source type="image/avif" media="(max-width:700px)" srcset="art/recitation-800.avif 800w, art/recitation-1120.avif 1120w" sizes="100vw">
+<source type="image/avif" srcset="art/recitation-1960.avif, art/recitation-3920.avif 2x">
+<source media="(max-width:700px)" srcset="art/recitation-1120.webp">
+<img class="painting" loading="lazy" fetchpriority="low" src="art/recitation-1960.webp" srcset="art/recitation-3920.webp 2x" alt="A studio microphone and a waveform with a pause"></picture>
 <div><small>Speech research · <bdi lang="ar">تلاوة القرآن</bdi></small>
 <h2>Listening to recitation</h2>
 <p>A reader pauses for breath and repeats a phrase. Can a model tell that apart from a mistake?</p>
@@ -87,28 +99,32 @@
 <h2 id="resources-title">Datasets <em>&amp;</em> Benchmarks</h2>
 <div class="pair">
 <article>
-<img loading="lazy" src="art/egowalk.webp?v=2" width="1200" height="675" alt="Mohamad wearing the chest-mounted EgoWalk camera on a wooded trail">
+<picture><source type="image/avif" srcset="art/egowalk-640.avif 640w, art/egowalk-1200.avif 1200w" sizes="auto, (max-width:700px) 88vw, min(42vw,580px)">
+<img loading="lazy" src="art/egowalk.webp?v=2" width="1200" height="675" alt="Mohamad wearing the chest-mounted EgoWalk camera on a wooded trail"></picture>
 <small>Dataset · Robot navigation</small>
 <h3>EgoWalk</h3>
 <p>I co-created this collection of 50 hours of first-person walks and built its automatic captioning pipeline.</p>
 <nav><a href="https://sites.google.com/view/egowalk">Explore dataset ↗</a><a href="https://arxiv.org/abs/2505.21282">Paper ↗</a></nav>
 </article>
 <article id="quranic-audio">
-<img loading="lazy" src="art/audio.webp" width="1200" height="675" alt="">
+<picture><source type="image/avif" srcset="art/audio-640.avif 640w, art/audio-1200.avif 1200w" sizes="auto, (max-width:700px) 88vw, min(42vw,580px)">
+<img loading="lazy" src="art/audio.webp" width="1200" height="675" alt=""></picture>
 <small>Dataset · Speech</small>
 <h3>Quranic Audio Dataset</h3>
 <p>We collected nearly 7,000 recitations from 1,287 participants across more than 11 countries.</p>
 <nav><a href="https://quranic-audio-dataset.github.io/">Explore dataset ↗</a><a href="https://arxiv.org/abs/2405.02675">Paper ↗</a></nav>
 </article>
 <article>
-<img loading="lazy" src="art/walkie.webp" width="1200" height="675" alt="">
+<picture><source type="image/avif" srcset="art/walkie-640.avif 640w, art/walkie-1200.avif 1200w" sizes="auto, (max-width:700px) 88vw, min(42vw,580px)">
+<img loading="lazy" src="art/walkie.webp" width="1200" height="675" alt=""></picture>
 <small>Benchmark · Spatial reasoning</small>
 <h3>WalkieKnowledge</h3>
 <p>193 questions across eight walks test how well a model locates objects and understands their surroundings.</p>
 <a href="https://arxiv.org/html/2510.01483#S7.SS1">Explore benchmark ↗</a>
 </article>
 <article id="walkie-t">
-<img loading="lazy" src="art/walkie-t.webp" width="1200" height="675" alt="">
+<picture><source type="image/avif" srcset="art/walkie-t-640.avif 640w, art/walkie-t-1200.avif 1200w" sizes="auto, (max-width:700px) 88vw, min(42vw,580px)">
+<img loading="lazy" src="art/walkie-t.webp" width="1200" height="675" alt=""></picture>
 <small>Benchmark · Temporal reasoning</small>
 <h3>WalkieKnowledgeT+</h3>
 <p>262 questions extend the test to events in sequence and clues scattered across a walk.</p>
@@ -119,11 +135,13 @@
 <section id="work" class="paper compact">
 <h2>Applied <em>AI</em></h2>
 <div class="projects">
-<article><img loading="lazy" src="art/logistics.webp" alt="A delivery scooter on a route map">
+<article><picture><source type="image/avif" srcset="art/logistics-480.avif 480w, art/logistics-800.avif 800w, art/logistics-1080.avif 1080w" sizes="auto, (max-width:700px) 88vw, min(28vw,380px)">
+<img loading="lazy" src="art/logistics.webp" alt="A delivery scooter on a route map"></picture>
 <small>BeeOrder</small>
 <h3>15 minutes faster</h3>
 <p>I led development of the dispatcher that cut average delivery time to 35 minutes.</p></article>
-<article><img loading="lazy" src="art/question-design.webp" alt="An illustrated pattern puzzle beside a separate solution sheet">
+<article><picture><source type="image/avif" srcset="art/question-design-480.avif 480w, art/question-design-800.avif 800w, art/question-design-1080.avif 1080w" sizes="auto, (max-width:700px) 88vw, min(28vw,380px)">
+<img loading="lazy" src="art/question-design.webp" alt="An illustrated pattern puzzle beside a separate solution sheet"></picture>
 <small>Tradinos · AI team lead</small>
 <h3>Testing the test</h3>
 <p>We’re building AI agents for Hamdan Bin Rashid to help identify gifted students across the UAE. One writes an exam question. Others solve it independently and check the question for flaws.</p>
@@ -142,7 +160,8 @@
 <dd>AI sales agent, HBR data chatbot, Um Zaki and Carlo chatbot.</dd>
 </dl>
 </details></article>
-<article><img loading="lazy" src="art/leaf.webp" alt="A leaf under a magnifying glass">
+<article><picture><source type="image/avif" srcset="art/leaf-480.avif 480w, art/leaf-800.avif 800w, art/leaf-1080.avif 1080w" sizes="auto, (max-width:700px) 88vw, min(28vw,380px)">
+<img loading="lazy" src="art/leaf.webp" alt="A leaf under a magnifying glass"></picture>
 <small>L-One Systems</small>
 <h3>Plant health</h3>
 <p>I built a model that estimates plant nutrient levels from ordinary colour photos.</p></article>
@@ -152,16 +171,18 @@
 <small>News &amp; talks &nbsp; / &nbsp; <bdi lang="ar">أخبار ولقاءات</bdi></small>
 <h2>Field <em>notes</em></h2>
 <div class="pair">
-<article><div class="print"><img loading="lazy" src="art/astana-1960.webp" srcset="art/astana-1120.webp 1120w, art/astana-1960.webp 1960w" sizes="(max-width:700px) 90vw, 45vw" alt="Baiterek Tower at dusk"><img loading="lazy" src="astana.jpg" alt="Mohamad on the trip to Astana"></div>
+<article><div class="print"><picture><source type="image/avif" srcset="art/astana-640.avif 640w, art/astana-1200.avif 1200w, art/astana-1960.avif 1960w" sizes="auto, (max-width:700px) 88vw, min(41vw,560px)">
+<img loading="lazy" src="art/astana-1960.webp" srcset="art/astana-1120.webp 1120w, art/astana-1960.webp 1960w" sizes="(max-width:700px) 90vw, 45vw" alt="Baiterek Tower at dusk"></picture><img loading="lazy" src="astana.jpg" width="300" height="225" alt="Mohamad on the trip to Astana"></div>
 <small>October 2026 · Astana</small>
 <h3>AIST: What did the agent learn?</h3>
 <a href="astana.html">Read the story →</a></article>
-<article><div class="print"><img loading="lazy" src="art/moscow-ai-journey-1960.webp" srcset="art/moscow-ai-journey-1120.webp 1120w, art/moscow-ai-journey-1960.webp 1960w" sizes="(max-width:700px) 90vw, 45vw" alt="Moscow at dusk"><img loading="lazy" src="journey.webp" alt="Presenting my VL-KnG poster at AI Journey in Moscow"></div>
+<article><div class="print"><picture><source type="image/avif" srcset="art/moscow-ai-journey-640.avif 640w, art/moscow-ai-journey-1200.avif 1200w, art/moscow-ai-journey-1960.avif 1960w" sizes="auto, (max-width:700px) 88vw, min(41vw,560px)">
+<img loading="lazy" src="art/moscow-ai-journey-1960.webp" srcset="art/moscow-ai-journey-1120.webp 1120w, art/moscow-ai-journey-1960.webp 1960w" sizes="(max-width:700px) 90vw, 45vw" alt="Moscow at dusk"></picture><img loading="lazy" src="journey.webp" width="600" height="338" alt="Presenting my VL-KnG poster at AI Journey in Moscow"></div>
 <small>November 2025 · Moscow</small>
 <h3>AI Journey: Giving robots directions</h3>
 <nav><a href="https://www.youtube.com/shorts/ghlz7kk9PU0">Watch the short ↗</a><a href="https://t.me/AI_point_of_view/1751">Poster post ↗</a></nav></article>
 </div>
-<article class="row"><img loading="lazy" src="podcast.jpg" alt="كبسة زر، الحلقة الخامسة مع محمد المدفع">
+<article class="row"><img loading="lazy" src="podcast.jpg" width="480" height="360" alt="كبسة زر، الحلقة الخامسة مع محمد المدفع">
 <div><small>April 2025 · Podcast in Arabic</small>
 <h3>How much math do you need for AI?</h3>
 <p lang="ar" dir="rtl">كبسة زر · الحلقة الخامسة</p>
