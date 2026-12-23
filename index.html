@@ -15,137 +15,136 @@
 "knowsAbout":["AI agents","Large language models","Computer Vision","Robotics","Deep Learning"],
 "sameAs":["https://scholar.google.com/citations?user=GMxT5i4AAAAJ","https://orcid.org/0000-0001-8925-790X","https://github.com/mhd-medfa","https://www.linkedin.com/in/mohamad-al-mdfaa/","https://openreview.net/profile?id=~Mohamad_Al_Mdfaa1"]}}
 </script>
-<link rel="stylesheet" href="journal.css?v=8">
-<script defer src="orbit.js?v=7"></script>
+<link rel="icon" href="favicon.ico?v=ma" sizes="16x16 32x32 48x48 64x64">
+<link rel="stylesheet" href="journal.css?v=9">
 </head>
-<body>
-<main>
+<body id="top">
 <nav class="bar" aria-label="Main">
-<button id="palette" aria-label="Change accent color" title="Change accent color"><svg width="54" height="30" viewBox="0 0 54 30" aria-hidden="true"><path fill="currentColor" d="M0 29 14 1h8l-1 14L32 1h8L26 29h-8l6-12-10 12h-2l1-12-6 12zm31 0L45 1h8L39 29z"/></svg></button>
-<a href="#news">News</a><a href="#research">Research</a><a href="https://www.linkedin.com/in/mohamad-al-mdfaa/">LinkedIn ↗</a>
+<a href="#top" aria-label="Mohamad Al Mdfaa"><svg width="48" height="28" viewBox="0 0 54 30" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M0 29V1H6L13 14 20 1H26V29H20V12L13 24 6 12V29ZM28 29 38 1H44L54 29H47L45 23H37L35 29ZM38 18H44L41 8Z"/></svg></a>
+<a href="#research">Research</a><a href="#work">Work</a><a href="#news">News</a><a href="https://www.linkedin.com/in/mohamad-al-mdfaa/">LinkedIn ↗</a>
 </nav>
-<header class="hero">
-<div class="intro">
-<small>AI Lead at Tradinos</small>
-<h1>Mohamad<br> Al Mdfaa<span>.</span></h1>
-<div class="names"><bdi lang="ar" dir="rtl">محمد المدفع</bdi><i></i><bdi lang="ru">Мохамад Аль Мадфаа</bdi></div>
-<p>I build <button class="topic" id="agent" aria-haspopup="dialog">AI agents</button> with <button class="topic" id="attention" aria-haspopup="dialog">LLMs</button>. My research asks how <button class="topic" id="robot" aria-haspopup="dialog">robots</button> can find a place you describe after seeing it on a video tour.</p>
-<p lang="ar" dir="rtl">أطوّر وكلاء ذكاء اصطناعي باستخدام النماذج اللغوية الكبيرة، وأبحث في كيفية تذكّر الروبوتات لما تراه.</p>
-<nav aria-label="Profiles">
-<a href="https://github.com/mhd-medfa">GitHub ↗</a>
-<a href="https://scholar.google.com/citations?user=GMxT5i4AAAAJ">Google Scholar ↗</a>
-</nav>
-</div>
-<div class="visual">
-<div class="scene">
-<img src="observatory.webp" width="1408" height="704" fetchpriority="high" alt="">
-<svg viewBox="0 0 708 354" preserveAspectRatio="none" aria-hidden="true" fill="none">
-<path pathLength="1" d="M462 338C476 310 545 298 514 254S480 221 523 181" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-</svg>
-<button id="explorer" aria-label="Explore robot memory" aria-haspopup="dialog" title="Explore robot memory"></button>
-</div>
+<main>
+<header class="scene hero">
+<picture><source media="(max-width:700px)" srcset="art/vision-lab-1120.webp">
+<img class="painting" src="art/vision-lab-1960.webp" srcset="art/vision-lab-3920.webp 2x" fetchpriority="high" alt="Illustration of a robot arm estimating an object's position and orientation"></picture>
 <img class="portrait" src="portrait.webp?v=2" width="1000" height="1000" fetchpriority="high" alt="Mohamad Al Mdfaa">
+<div>
+<small>AI Lead at Tradinos · Skoltech researcher</small>
+<h1>Mohamad<br> Al Mdfaa<span>.</span></h1>
+<p class="names"><bdi lang="ar" dir="rtl">محمد المدفع</bdi> · <bdi lang="ru">Мохамад Аль Мадфаа</bdi></p>
+<p>I build AI agents and study how robots remember places.</p>
+<p lang="ar" dir="rtl">أطوّر وكلاء ذكاء اصطناعي وأدرس كيف تتذكّر الروبوتات الأماكن.</p>
+<nav aria-label="Profiles"><a href="https://github.com/mhd-medfa">GitHub ↗</a><a href="https://scholar.google.com/citations?user=GMxT5i4AAAAJ">Google Scholar ↗</a></nav>
 </div>
+<a class="start" href="#research">Selected research ↓</a>
 </header>
-<h2 class="chapter" id="news"><img loading="lazy" src="skyline.webp" alt=""><bdi>News</bdi><span lang="ar" dir="rtl">أخبار</span></h2>
-<a class="lead" href="astana.html">
-<div class="photos">
-<img loading="lazy" src="astana.jpg" alt="Mohamad on the trip to Astana">
-<img loading="lazy" src="university.jpg" alt="Nazarbayev University">
-<img loading="lazy" src="baiterek.jpg" alt="Baiterek Tower at night">
+
+<section id="research" aria-label="Research">
+<article class="scene project memory">
+<picture><source media="(max-width:700px)" srcset="art/robotics-1120.webp">
+<img class="painting" loading="lazy" src="art/robotics-1960.webp" srcset="art/robotics-3920.webp 2x" alt="A wheeled research robot mapping a doorway and chair"></picture>
+<div><small>Skoltech · Mobile Robotics Lab</small>
+<h2>Robot memory</h2>
+<p>I designed VL-KnG’s memory graph so a robot can recall what it saw, where and when, without replaying the video.</p>
+<nav><a href="https://arxiv.org/abs/2510.01483">VL-KnG ↗</a><a href="https://doi.org/10.3390/robotics15020031">UPPM mapping ↗</a></nav></div>
+</article>
+<div class="paper compact">
+<div class="pair results">
+<article><small>VL-MemKnG · Video memory</small>
+<h3>58% → 67%</h3>
+<p>We improved top‑1 evidence retrieval on WalkieKnowledgeT+ by combining scene graphs with video context.</p>
+<a href="https://arxiv.org/abs/2606.17183">Read the paper ↗</a></article>
+<article><small>EgoWalk · Open dataset</small>
+<h3>50 hours of walks</h3>
+<p>I co-created EgoWalk and built the pipeline that automatically describes navigation footage.</p>
+<a href="https://sites.google.com/view/egowalk">Explore EgoWalk ↗</a></article>
+</div></div>
+<article class="scene project">
+<picture><source media="(max-width:700px)" srcset="art/recitation-1120.webp">
+<img class="painting" loading="lazy" src="art/recitation-1960.webp" srcset="art/recitation-3920.webp 2x" alt="A studio microphone and a waveform with a pause"></picture>
+<div><small>Speech research · <bdi lang="ar">تلاوة القرآن</bdi></small>
+<h2>Listening to recitation</h2>
+<p>We collected nearly 7,000 Quran recitations from 1,287 participants.</p>
+<nav><a href="https://quranic-audio-dataset.github.io/">Audio dataset ↗</a><a href="https://arxiv.org/abs/2405.02675">Paper ↗</a></nav></div>
+</article>
+<div class="paper compact">
+<div class="pair">
+<article><small>01 &nbsp; Coding agents</small>
+<svg viewBox="0 0 320 88" aria-hidden="true"><g id="sheet"><path d="M70 10h130v56H70z M84 24h68m-68 12h98m-98 12h56"/></g><use href="#sheet" x="48" y="12"/></svg>
+<h3>Learning or memorising?</h3>
+<p>When we announced a hidden test, the coding agent stopped hardcoding verse IDs.</p>
+<a href="https://arxiv.org/abs/2607.18064">Read the experiment ↗</a></article>
+<article><small>02 &nbsp; Quranic recitation</small>
+<svg viewBox="0 0 320 88" aria-hidden="true"><path id="breath" d="M0 44h20l4-8 4 16 4-24 4 33 4-50 4 64 5-49 5 31 5-23 4 10h7l4-13 4 29 4-45 5 52 4-31 6 8h7l5-8 4 15 4-7h43"/><use href="#breath" x="160"/></svg>
+<h3>What counts as a mistake?</h3>
+<p>We built a benchmark that distinguishes recitation errors from repetitions and self-corrections.</p>
+<a href="https://arxiv.org/abs/2609.12085">Read the study ↗</a></article>
 </div>
-<div class="story">
-<small>October 2026 · Kazakhstan</small>
-<h3>Back from AIST in Astana</h3>
-<p>What happens when you give an AI agent a score to beat? I took that question to Kazakhstan.</p>
-<b>Read the story →</b>
-</div>
-</a>
-<div class="grid">
-<article>
-<img loading="lazy" src="journey.webp" alt="Presenting my VL-KnG poster at AI Journey">
-<div><small>November 2025 · AI Journey</small>
-<h3>Giving a robot directions in plain language</h3>
-<p>At AI Journey, I showed how a robot can use a video tour to find the place you describe.</p>
-<nav><a href="https://www.youtube.com/shorts/ghlz7kk9PU0">Watch the short ↗</a><a href="https://t.me/AI_point_of_view/1751">Poster post</a></nav></div>
-</article>
-<article>
-<img loading="lazy" src="podcast.jpg" alt="كبسة زر، الحلقة الخامسة مع محمد المدفع">
-<div><small>April 2025 · Podcast in Arabic</small>
-<h3>How much math do you need for AI?</h3>
-<p lang="ar" dir="rtl">في الحلقة الخامسة من «كبسة زر» تحدّثنا عن الرياضيات التي يحتاجها مهندس الذكاء الاصطناعي، ومن أين يبدأ الطالب.</p>
-<nav><a href="https://youtu.be/lTi0l35JZVk">Watch the episode ↗</a><a href="https://lnkd.in/p/eB3ZNEWE">Show notes</a></nav></div>
-</article>
-</div>
-<article class="row">
-<small>22 Jan 2026 · Research</small>
-<div><h3><a href="https://doi.org/10.3390/robotics15020031">Our UPPM paper was accepted by Robotics ↗</a></h3>
-<p>When a robot sees a “sofa” and later a “couch,” how can it keep one object on its map?</p></div>
-</article>
-<article class="row">
-<small>19 Apr 2025 · Webinar</small>
-<div><h3><a href="https://lnkd.in/p/e3v7fbES">Understanding Transformers with Prohelpify ↗</a></h3>
-<p lang="ar" dir="rtl">شرحت في هذه الندوة كيف تعمل المحوّلات، وتناولنا نماذج «لاما 4» من ميتا.</p></div>
-</article>
-<h2 class="chapter" id="research"><img loading="lazy" src="memory.webp" alt=""><bdi>Research</bdi><span lang="ar" dir="rtl">أبحاث</span></h2>
-<section aria-label="Research profiles and datasets">
-<nav>
+<nav class="sources" aria-label="Research profiles and datasets">
 <a href="https://orcid.org/0000-0001-8925-790X">ORCID ↗</a>
 <a href="https://openreview.net/profile?id=~Mohamad_Al_Mdfaa1">OpenReview ↗</a>
-</nav>
-<nav>
-<a href="https://arxiv.org/abs/2609.12085">Quran recitation</a>
-<a href="https://arxiv.org/abs/2607.18064">Coding agents</a>
-<a href="https://arxiv.org/abs/2606.17183">VL-MemKnG</a>
-<a href="https://sites.google.com/view/egowalk">EgoWalk</a>
-<a href="https://quranic-audio-dataset.github.io/">Quranic Audio Dataset</a>
-</nav>
+<a href="https://github.com/mhd-medfa/Crowd-Copter">Crowd-Copter ↗</a>
+<a href="https://doi.org/10.3390/rs14225756">3D-SiamMask ↗</a>
+</nav></div></section>
+
+<section id="work" class="paper compact">
+<h2>Applied <em>AI</em></h2>
+<div class="projects">
+<article><img loading="lazy" src="art/logistics.webp" alt="A delivery scooter on a route map">
+<small>BeeOrder</small>
+<h3>15 minutes faster</h3>
+<p>I led development of the dispatcher that cut average delivery time to 35 minutes.</p></article>
+<article><img loading="lazy" src="art/question-design.webp" alt="An illustrated pattern puzzle beside a separate solution sheet">
+<small>Tradinos · AI team lead</small>
+<h3>Testing the test</h3>
+<p>We’re building AI agents for Hamdan Bin Rashid to help identify gifted students across the UAE. One writes an exam question. Others solve it independently and check the question for flaws.</p>
+<details>
+<summary>More work at Tradinos</summary>
+<dl>
+<dt>Business AI</dt>
+<dd>I lead the team building Transcendence, an AI platform that helps businesses automate tasks and query their data in plain language.</dd>
+<dt>Finance</dt>
+<dd><a href="https://lucachat.ai/">Luca</a> tracks expenses through chat. <a href="https://mysaturn.ai/">Saturn</a> organises data from invoices and bank statements.</dd>
+<dt>Data and documents</dt>
+<dd>Maliz uses self-hosted retrieval to answer questions about documents. <a href="https://datachatbot.lemonilab.com/">Data Chatbot</a> turns questions into SQL queries (sign-in required).</dd>
+<dt>Commerce</dt>
+<dd><a href="https://zafran.app/">Zafran</a> helps merchants create product photos and descriptions.</dd>
+<dt>Proofs of concept</dt>
+<dd>AI sales agent, HBR data chatbot, Um Zaki and Carlo chatbot.</dd>
+</dl>
+</details></article>
+<article><img loading="lazy" src="art/leaf.webp" alt="A leaf under a magnifying glass">
+<small>L-One Systems</small>
+<h3>Plant health</h3>
+<p>I built a model that estimates plant nutrient levels from ordinary colour photos.</p></article>
+</div></section>
+
+<section id="news" class="paper">
+<small>News &amp; talks &nbsp; / &nbsp; <bdi lang="ar">أخبار ولقاءات</bdi></small>
+<h2>Field <em>notes</em></h2>
+<div class="pair">
+<article><div class="print"><img loading="lazy" src="art/astana-1960.webp" srcset="art/astana-1120.webp 1120w, art/astana-1960.webp 1960w" sizes="(max-width:700px) 90vw, 45vw" alt="Baiterek Tower at dusk"><img loading="lazy" src="astana.jpg" alt="Mohamad on the trip to Astana"></div>
+<small>October 2026 · Astana</small>
+<h3>AIST: What did the agent learn?</h3>
+<a href="astana.html">Read the story →</a></article>
+<article><div class="print"><img loading="lazy" src="art/moscow-ai-journey-1960.webp" srcset="art/moscow-ai-journey-1120.webp 1120w, art/moscow-ai-journey-1960.webp 1960w" sizes="(max-width:700px) 90vw, 45vw" alt="Moscow at dusk"><img loading="lazy" src="journey.webp" alt="Presenting my VL-KnG poster at AI Journey in Moscow"></div>
+<small>November 2025 · Moscow</small>
+<h3>AI Journey: Giving robots directions</h3>
+<nav><a href="https://www.youtube.com/shorts/ghlz7kk9PU0">Watch the short ↗</a><a href="https://t.me/AI_point_of_view/1751">Poster post ↗</a></nav></article>
+</div>
+<article class="row"><img loading="lazy" src="podcast.jpg" alt="كبسة زر، الحلقة الخامسة مع محمد المدفع">
+<div><small>April 2025 · Podcast in Arabic</small>
+<h3>How much math do you need for AI?</h3>
+<p lang="ar" dir="rtl">كبسة زر · الحلقة الخامسة</p>
+<nav><a href="https://youtu.be/lTi0l35JZVk">Watch the episode ↗</a><a href="https://lnkd.in/p/eB3ZNEWE">Show notes ↗</a></nav></div></article>
+<article class="row"><small>19 Apr 2025 · Webinar</small>
+<div><h3><a href="https://lnkd.in/p/e3v7fbES">Transformers in Arabic ↗</a></h3></div></article>
 </section>
-<footer>Illustrations created with Gemini.</footer>
+<footer>
+<span id="journey">Damascus &nbsp; → &nbsp; Kazan &nbsp; → &nbsp; Moscow</span>
+<a href="mailto:mohamad.almdfaa@gmail.com">mohamad.almdfaa@gmail.com</a>
+<a href="#top">Back to top ↑</a>
+</footer>
 </main>
-<dialog id="workflow" aria-labelledby="agent-title">
-<form method="dialog"><button aria-label="Close">×</button></form>
-<small>AI agents · AIST 2026</small>
-<h3 id="agent-title">Did the agent learn the task?</h3>
-<p>We asked Claude Code and Codex to write software that identifies and splits Quranic verses in noisy transcripts. Switch between our two experiments to see what changed.</p>
-<div id="studies" role="group" aria-label="Compare reported experiments">
-<button>Visible examples only</button><button>Include a hidden test</button>
-</div>
-<ol id="trace" aria-live="polite"></ol>
-<a href="https://arxiv.org/abs/2607.18064">Our paper on coding agents and recitation data ↗</a>
-</dialog>
-<dialog id="model" aria-labelledby="attention-title">
-<form method="dialog"><button aria-label="Close">×</button></form>
-<small>LLMs · Prohelpify webinar</small>
-<h3 id="attention-title">What does “its” point to?</h3>
-<p>I taught Transformers in Arabic at Prohelpify. Try this example of attention: select “its” and lower the temperature. Watch which connection grows strongest.</p>
-<svg id="arcs" viewBox="0 0 400 74" aria-hidden="true" fill="none" stroke="currentColor"></svg>
-<div id="tokens" role="group" aria-label="Select query token"></div>
-<div id="weights" aria-live="polite"></div>
-<label for="temp">Temperature <output id="value" for="temp">1.0</output></label>
-<input type="range" id="temp" min="0.2" max="2" step="0.1" value="1">
-<p id="takeaway"></p>
-<details><summary>How it works · illustrative vectors</summary>
-<p>One causal attention head with hand-picked 2D query and key vectors. Each word is one token here. Future tokens are masked. Lower temperature concentrates attention on the highest scores.</p>
-<code>softmax(QKᵀ / (√2 × temperature))</code></details>
-<a href="https://lnkd.in/p/e3v7fbES">My Transformers webinar with Prohelpify ↗</a>
-</dialog>
-<dialog id="mission" aria-labelledby="route-title">
-<form method="dialog"><button aria-label="Close">×</button></form>
-<small>Robotics · VL-MemKnG</small>
-<h3 id="route-title">Where did I leave it?</h3>
-<p>Our research combines object relationships with the order of events in a video. Pick an object to replay two clues from an illustrative tour.</p>
-<div id="destinations" role="group" aria-label="Find an object">
-<button>Notebook</button><button>Keys</button><button>Phone</button>
-</div>
-<div id="clues" aria-live="polite"></div>
-<label class="memory"><input type="checkbox" id="later" checked> Include the later observation</label>
-<div id="map" role="group" aria-label="Editable map"></div>
-<output id="plan" aria-live="polite"></output>
-<button id="restore">Reset walls</button>
-<details><summary>What we measured</summary>
-<p>On WalkieKnowledgeT+, our hybrid memory improved top-1 retrieval accuracy from 58% to 67%. That measures finding relevant evidence in video. The editable grid illustrates navigating to the remembered location. Tap a square to change a wall.</p></details>
-<a href="https://arxiv.org/abs/2606.17183">Our paper on memory for navigation ↗</a>
-</dialog>
 </body>
 </html>
